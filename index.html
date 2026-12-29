@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kaj Bazar</title><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kaj Bazar">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#14171d" media="(prefers-color-scheme:dark)">
+<style>
+:root{--bg:#f4f6f9;--page:#fff;--ink:#1a2233;--mut:#5d6779;--rule:#dbe3ee;--red:#a81e2c;--on:#fff;--soft:#fbe9ea;--chip:#e8ecf3;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--page:#1d222b;--ink:#eaeef6;--mut:#a2acbe;--rule:#303846;--red:#ff8088;--on:#34060b;--soft:#3b1e23;--chip:#2a313d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,system-ui,"Segoe UI","Noto Sans Bengali",sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{max-width:600px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 100px)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:30px;margin:0;letter-spacing:-.02em;line-height:1.15}h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mut);flex:none}.ic svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.add{display:flex;gap:8px}.add input{flex:1;min-width:0}
+.f{width:100%;min-height:50px;border:1px solid var(--rule);background:var(--page);border-radius:13px;padding:0 14px}
+textarea.f{padding:12px 14px;min-height:84px;resize:vertical}
+.b{min-height:48px;border-radius:13px;padding:0 18px;font-weight:650;background:var(--chip)}.b.p{background:var(--red);color:var(--on)}.b.w{width:100%;margin-top:10px}.b[disabled]{opacity:.5}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:2px 16px 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:42px;border-radius:99px;padding:0 15px;background:var(--chip);font-size:15px;font-weight:600}.chips .on{background:var(--red);color:var(--on)}
+.pick{margin-top:10px}
+.sug{background:var(--page);border:1px solid var(--rule);border-radius:13px;margin-top:8px;overflow:hidden}
+.sug div{display:flex;border-top:1px solid var(--rule)}.sug div:first-child{border:0}
+.sug .s{flex:1;min-height:48px;text-align:left;padding:0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.sug .s i{font-style:normal;color:var(--mut);font-size:14px;white-space:nowrap}
+/* the khata page: ruled lines and a red margin */
+.page{background:var(--page);border-radius:16px;margin-top:16px;position:relative;overflow:hidden;box-shadow:0 1px 2px #1a22331a}
+.page::before{content:"";position:absolute;left:57px;top:0;bottom:0;width:1.5px;background:var(--red);opacity:.45}
+.it{display:flex;align-items:stretch;border-top:1px solid var(--rule);min-height:58px}.it:first-child{border:0}
+.ck{width:57px;flex:none;display:grid;place-items:center}.ck span{width:26px;height:26px;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center;color:transparent}
+.ck.y span{background:var(--red);border-color:var(--red);color:var(--on)}
+.tx{flex:1;min-width:0;text-align:left;padding:10px 14px 10px 16px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.tx small{color:var(--mut);font-size:14.5px;margin-top:1px}.tx small.l{color:var(--red);font-weight:650}
+.it.hi{background:var(--soft)}
+.done .tx b{font-weight:400;text-decoration:line-through;color:var(--mut)}.tx b{font-weight:500}
+.nil{padding:26px 20px 28px 74px;color:var(--mut)}
+.grp{color:var(--mut);font-size:15px;font-weight:650;margin:20px 0 -8px 2px}
+.bell{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border-radius:13px;background:var(--chip);min-height:50px}.bell svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bell b{color:var(--red);margin-left:auto}
+.warn{background:var(--soft);border-radius:13px;padding:12px 14px;margin:0 0 12px;display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left}.warn b{color:var(--red);white-space:nowrap}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--page);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+nav div{max-width:600px;margin:auto;display:flex}nav button{flex:1;min-height:58px;font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}nav .on{color:var(--red)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px}.seg button{flex:1;min-height:42px;border-radius:10px;font-weight:600;color:var(--mut)}.seg .on{background:var(--page);color:var(--ink)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:600px;margin:auto auto 0;border-radius:20px 20px 0 0;max-height:92dvh;overflow:auto}dialog::backdrop{background:#0008}
+.in{padding:20px 18px calc(env(safe-area-inset-bottom) + 20px)}label{display:block;font-weight:600;margin:14px 0 6px}
+.days{display:flex;gap:6px}.days button{flex:1;min-height:44px;border-radius:11px;background:var(--chip);font-size:14px;font-weight:600}.days .on{background:var(--red);color:var(--on)}
+.mut{color:var(--mut)}.msg{margin:12px 0 0}.msg:empty{display:none}hr{border:0;border-top:1px solid var(--rule);margin:22px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 74px);background:#1a2233;color:#fff;border-radius:13px;padding:8px 8px 8px 16px;display:none;gap:12px;align-items:center;width:max-content;max-width:92vw;z-index:4}.toast.on{display:flex}.toast button{color:#ffb3b8;font-weight:700;min-height:40px;padding:0 12px}
+[hidden]{display:none!important}
+</style></head><body>
+<main id="m"></main>
+<nav><div>
+<button data-tab="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Work to do</button>
+<button data-tab="buy"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1.4 11H6.400L5 9zM9 9V7a3 3 0 0 1 6 0v2"/></svg>To buy</button>
+<button data-tab="done"><svg viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.5"/></svg>Done</button>
+</div></nav>
+<dialog id="dlg"></dialog><div class="toast" id="toast" role="status"></div><input type="file" id="file" accept=".json,application/json" hidden>
+<script src="store.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>(b%36).toString(36)).join('');
+const BELL='<svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20.500a2 2 0 0 0 4 0"/></svg>',X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',CK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>';
+let S={work:[],buy:[],done:[],hist:{},rem:{on:false,hm:'18:00',days:'0123456'}},C={url:'',key:'',id:uid(),pub:'',on:false,dirty:false,err:''},tab='work',seg='work',when='',draft={work:'',buy:''},hi='';
+const save=()=>KB.set('state',S),saveC=()=>KB.set('conn',C);
+const key=t=>t.trim().toLowerCase().normalize('NFC').replace(/\s+/g,' ');
+/* ---------- words for times ---------- */
+const tm=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\u202f/g,' ');
+const plus=(n,h)=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(h,0,0,0);return+d};
+function dayw(ms){const d=new Date(ms),n=Math.round((new Date(d).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);return n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',...(d.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})}
+const at=ms=>dayw(ms)+', '+tm(new Date(ms)),hmw=hm=>{const[h,m]=hm.split(':');return tm(new Date(2000,0,1,h,m))};
+const loc=ms=>{const d=new Date(ms);return KB.day(d)+'T'+KB.hm(d)};
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],dw=d=>d.length===7?'every day':[...d].sort().map(x=>DN[x]).join(', ');
+/* ---------- views ---------- */
+const chips=()=>{const h=new Date().getHours(),o=[['','No reminder'],['pick','Choose time'],['h1','In 1 hour'],...(h<17?[['eve','Today 6 PM']]:[]),['tm','Tomorrow 9 AM']];return o.map(([k,t])=>`<button data-when="${k}" class="${when===k?'on':''}" aria-pressed="${when===k}">${t}</button>`).join('')};
+function warn(){if(!C.on)return'<button class="warn" data-a="set"><span>Notifications are off</span><b>Set up</b></button>';if(C.err)return`<button class="warn" data-a="retry"><span>Your latest reminder times are not saved online yet. ${esc(C.err)}</span><b>Try again</b></button>`;return''}
+const head=t=>`<header><h1>${t}</h1><button class="ic" data-a="set" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>`;
+function draw(){document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')});({work:vWork,buy:vBuy,done:vDone})[tab]();badge()}
+function vWork(){$('#m').innerHTML=head('Work to do')+warn()+`<form class="add" id="fw"><input class="f" id="iw" placeholder="What work?" aria-label="Work" autocomplete="off" enterkeyhint="done" value="${esc(draft.work)}"><button class="b p">Add</button></form><div class="chips" id="ch">${chips()}</div><input class="f pick" id="pk" type="datetime-local" aria-label="Reminder time" ${when==='pick'?'':'hidden'} value="${loc(Math.ceil((Date.now()+18e5)/3e5)*3e5)}"><div class="page" id="ls"></div>`;listW()}
+function listW(){const n=Date.now(),l=[...S.work].sort((a,b)=>(a.at||9e15)-(b.at||9e15)||a.c-b.c);$('#ls').innerHTML=l.map(j=>`<div class="it ${hi===j.id?'hi':''}" data-id="${j.id}"><button class="ck" data-done="work|${j.id}" aria-label="Done: ${esc(j.text)}"><span></span></button><button class="tx" data-edit="work|${j.id}"><b>${esc(j.text)}</b><small class="${j.at&&j.at<n?'l':''}">${j.at?at(j.at):'No reminder'}</small></button></div>`).join('')||'<div class="nil">No work waiting. Write the first one above.</div>'}
+function vBuy(){const r=S.rem;$('#m').innerHTML=head('To buy')+warn()+`<form class="add" id="fb"><input class="f" id="ib" placeholder="What to buy?" aria-label="Thing to buy" autocomplete="off" enterkeyhint="done" value="${esc(draft.buy)}"><button class="b p">Add</button></form><div id="sg"></div><button class="bell" data-a="rem">${BELL}<span>${r.on?`Whole list at ${hmw(r.hm)}, ${dw(r.days)}`:'No reminder for this list'}</span><b>${r.on?'Change':'Set time'}</b></button><div class="page" id="ls"></div>`;listB();sug()}
+function listB(){$('#ls').innerHTML=S.buy.map(j=>`<div class="it" data-id="${j.id}"><button class="ck" data-done="buy|${j.id}" aria-label="Bought: ${esc(j.text)}"><span></span></button><button class="tx" data-edit="buy|${j.id}"><b>${esc(j.text)}</b></button></div>`).join('')||'<div class="nil">Nothing to buy.</div>'}
+function find(q){q=key(q);if(!q)return[];const on=new Set(S.buy.map(b=>key(b.text)));return Object.entries(S.hist).map(([k,h])=>{const p=k.startsWith(q)?2:k.split(' ').some(w=>w.startsWith(q))?1:k.includes(q)?0:-1;return{k,...h,p,on:on.has(k)}}).filter(x=>x.p>=0).sort((a,b)=>b.p-a.p||b.n-a.n||b.l-a.l).slice(0,6)}
+function sug(){const e=$('#sg');if(!e)return;const l=find(draft.buy);e.innerHTML=l.length?`<div class="sug">${l.map(x=>`<div><button class="s" data-sug="${esc(x.k)}"><span>${esc(x.t)}</span>${x.on?'<i>on the list</i>':''}</button><button class="ic" data-forget="${esc(x.k)}" aria-label="Stop suggesting ${esc(x.t)}">${X}</button></div>`).join('')}</div>`:''}
+function vDone(){const l=S.done.filter(d=>d.k===seg).sort((a,b)=>b.d-a.d);let g='',h='';for(const j of l){const w=dayw(j.d);if(w!==g){h+=(g?'</div>':'')+`<p class="grp">${w}</p><div class="page done">`;g=w}h+=`<div class="it"><button class="ck y" data-back="${j.id}" aria-label="Put back: ${esc(j.text)}"><span>${CK}</span></button><button class="tx" data-dn="${j.id}"><b>${esc(j.text)}</b></button></div>`}
+  $('#m').innerHTML=head('Done')+`<div class="seg"><button data-seg="work" class="${seg==='work'?'on':''}">Work</button><button data-seg="buy" class="${seg==='buy'?'on':''}">Bought</button></div>`+(l.length?h+`</div><p class="mut" style="font-size:15px">Tap the tick to put something back on the list.</p>`:`<div class="page"><div class="nil">${seg==='work'?'Finished work comes here.':'Things you bought come here.'}</div></div>`)}
+function badge(){const n=S.work.filter(j=>j.at&&j.at<=Date.now()).length;try{if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
+/* ---------- changes ---------- */
+function remember(t){const k=key(t),h=S.hist[k]||{n:0};S.hist[k]={t:t.trim(),n:h.n+1,l:Date.now()}}
+function changed(){save();draw();sync()}
+function addWork(e){e.preventDefault();const t=$('#iw').value.trim();if(!t)return;let w=null;if(when==='h1')w=Date.now()+36e5;if(when==='eve')w=plus(0,18);if(when==='tm')w=plus(1,9);if(when==='pick'){w=+new Date($('#pk').value);if(!w){toast('Choose the date and time first.');return}}
+  if(w&&w<=Date.now()){toast('That time has already passed.');return}S.work.push({id:uid(),text:t,at:w,c:Date.now()});draft.work='';when='';changed();toast(w?'Reminder: '+at(w):'Added')}
+function addBuy(t){t=t.trim();if(!t)return;if(S.buy.some(b=>key(b.text)===key(t))){toast('Already on the list');return}S.buy.push({id:uid(),text:t,c:Date.now()});remember(t);draft.buy='';changed();$('#ib').focus()}
+function finish(k,id){const i=S[k].findIndex(j=>j.id===id);if(i<0)return;const j=S[k].splice(i,1)[0],d={...j,k,d:Date.now()};S.done.push(d);if(S.done.length>1000)S.done.sort((a,b)=>a.d-b.d).shift();changed();toast(k==='work'?'Moved to Done':'Bought',()=>{S.done=S.done.filter(x=>x!==d);S[k].splice(i,0,j);changed()})}
+function back(id){const i=S.done.findIndex(j=>j.id===id);if(i<0)return;const{k,d,...j}=S.done[i];if(k==='buy'&&S.buy.some(b=>key(b.text)===key(j.text))){toast('Already on the list');return}S.done.splice(i,1);if(j.at&&j.at<=Date.now())j.at=null;j.id=uid();S[k].push(j);changed();toast(k==='work'?'Back in Work to do':'Back in To buy')}
+/* ---------- sheets ---------- */
+const dlg=$('#dlg'),sheet=h=>{dlg.innerHTML=`<div class="in">${h}</div>`;if(!dlg.open)dlg.showModal()},shut=()=>dlg.open&&dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+function edit(k,id){const j=S[k].find(x=>x.id===id);if(!j)return;sheet(`<h2>${k==='work'?'Change work':'Change item'}</h2><textarea class="f" id="et" aria-label="Text">${esc(j.text)}</textarea>${k==='work'?`<label for="ea">Reminder</label><input class="f" id="ea" type="datetime-local" value="${j.at?loc(j.at):''}"><button class="b w" id="en">Remove reminder</button>`:''}<button class="b p w" id="es">Save</button><button class="b w" id="ed">Delete</button><button class="b w" data-a="shut">Cancel</button>`);
+  if($('#en'))$('#en').onclick=()=>{$('#ea').value=''};
+  $('#es').onclick=()=>{const t=$('#et').value.trim();if(!t)return;if(k==='work'){const v=$('#ea').value,w=v?+new Date(v):null;if(w&&w!==j.at&&loc(j.at||0)!==v&&w<=Date.now()){toast('That time has already passed.');return}if(!w||loc(j.at||0)!==v)j.at=w}else if(key(t)!==key(j.text)){if(S.buy.some(b=>b!==j&&key(b.text)===key(t))){toast('Already on the list');return}remember(t)}j.text=t;shut();changed()};
+  $('#ed').onclick=()=>{const i=S[k].indexOf(j);S[k].splice(i,1);shut();changed();toast('Deleted',()=>{S[k].splice(i,0,j);changed()})}}
+function remSheet(){const r={...S.rem};const dr=()=>{$('#rd').innerHTML=DN.map((n,i)=>`<button type="button" data-i="${i}" class="${r.days.includes(i)?'on':''}" aria-pressed="${r.days.includes(i)}">${n}</button>`).join('')};
+  sheet(`<h2>Remind me of the whole buy list</h2><label for="rt">Time</label><input class="f" id="rt" type="time" value="${r.hm}"><label>Days</label><div class="days" id="rd"></div><p class="mut">No notification comes when the list is empty.</p><button class="b p w" id="rs">Save</button>${r.on?'<button class="b w" id="ro">Turn off this reminder</button>':''}<button class="b w" data-a="shut">Cancel</button>`);dr();
+  $('#rd').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;r.days=r.days.includes(i)?r.days.replace(i,''):r.days+i;dr()};
+  const set=async()=>{const s=await KB.get('seen',{jobs:{},buy:''}),n=new Date();if(S.rem.hm!==r.hm||S.rem.on!==r.on)s.buy=KB.hm(n)>=r.hm?KB.day(n):'';await KB.set('seen',s);S.rem=r;shut();changed()};
+  $('#rs').onclick=()=>{r.hm=$('#rt').value;if(!r.hm||!r.days){toast('Choose a time and at least one day.');return}r.on=true;set()};if($('#ro'))$('#ro').onclick=()=>{r.on=false;set()}}
+const app=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+function setSheet(){const can='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+  sheet(`<h2>Notifications</h2>${ios&&!app()?'<p>First add this app to your Home Screen: tap <b>Share</b>, then <b>Add to Home Screen</b>. Open it from the new icon and come back here.</p>':!can?'<p>This phone or browser cannot show notifications from web apps. An iPhone needs iOS 16.4 or newer.</p>':`<p class="mut">${C.on?'Notifications are on for this phone.':'Paste the address and key from your “Kaj Bazar Reminders” script.'}</p><label for="cu">Script address</label><input class="f" id="cu" type="url" placeholder="https://script.google.com/…/exec" autocomplete="off" value="${esc(C.url)}"><label for="ck">Key</label><input class="f" id="ck" type="password" autocomplete="off" value="${esc(C.key)}"><button class="b p w" data-a="on">${C.on?'Save and connect again':'Turn on notifications'}</button>${C.on?'<button class="b w" data-a="test">Send a test notification</button><button class="b w" data-a="off">Turn off</button>':''}`}<p class="msg" id="msg" role="status"></p><hr><h2>Backup</h2><p class="mut">Your lists are kept only on this phone. Save a copy now and then.</p><button class="b w" data-a="bak">Save a backup</button><button class="b w" data-a="res">Restore from a backup</button><button class="b w" data-a="shut">Close</button>`)}
+/* ---------- reminder script ---------- */
+const say=t=>{const m=$('#msg');if(m)m.textContent=t};
+async function call(b,ka){let r;try{r=await fetch(C.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:C.key,id:C.id,...b}),keepalive:!!ka})}catch(e){throw Error(navigator.onLine?'No answer from the script. Check its address, and that access is set to Anyone.':'There is no internet.')}let d;try{d=await r.json()}catch(e){throw Error('The script gave a wrong answer. Deploy it as a web app with access set to Anyone.')}if(d.error)throw Error(d.error);return d}
+const u8=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function sub(){const g=await navigator.serviceWorker.ready;let s=await g.pushManager.getSubscription();if(s&&s.options&&s.options.applicationServerKey){const a=new Uint8Array(s.options.applicationServerKey),b=u8(C.pub);if(a.length!==b.length||a.some((x,i)=>x!==b[i])){await s.unsubscribe();s=null}}return s||g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(C.pub)})}
+let busy=null,again=false;
+// A job that came due moments ago stays in the plan until this phone has shown it.
+const plan=(end,seen={jobs:{}})=>({api:'save',end,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,jobs:S.work.filter(j=>j.at&&(j.at>Date.now()||j.at>Date.now()-6e5&&seen.jobs[j.id]!==j.at)).map(j=>j.at),buy:{on:S.rem.on,hm:S.rem.hm,days:S.rem.days,n:S.buy.length}});
+async function sync(){if(!C.on)return;C.dirty=true;saveC();if(busy){again=true;return busy}busy=(async()=>{let was=C.err;do{again=false;try{const s=await sub();C.end=s.endpoint;await call(plan(s.endpoint,await KB.get('seen',{jobs:{}})));C.err='';if(!again)C.dirty=false}catch(e){C.err=e.message}}while(again);await saveC();busy=null;if(was!==C.err&&!dlg.open&&tab!=='done'&&!(document.activeElement&&document.activeElement.value))draw()})();return busy}
+async function turnOn(){const u=$('#cu').value.trim(),k=$('#ck').value.trim();if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){say('The address must start with https://script.google.com and end with /exec.');return}if(!k){say('Paste the key too.');return}
+  let p;try{p=await Notification.requestPermission()}catch(e){p='denied'}if(p!=='granted'){say('Notifications are blocked. On iPhone: Settings > Notifications > Kaj Bazar > Allow.');return}
+  say('Connecting…');C.url=u;C.key=k;try{C.pub=(await call({api:'hello'})).pub;C.on=true;await sync();if(C.err)throw Error(C.err);draw();setSheet();say('Connected. Now send a test.')}catch(e){if(!C.end)C.on=false;await saveC();draw();say(e.message)}}
+/* ---------- buttons ---------- */
+let tt;function toast(m,undo){const t=$('#toast');t.innerHTML=`<span style="padding:9px ${undo?0:8}px 9px 0">${esc(m)}</span>${undo?'<button>Undo</button>':''}`;(dlg.open?dlg:document.body).append(t);t.classList.add('on');if(undo)t.querySelector('button').onclick=()=>{t.classList.remove('on');undo()};clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5000)}
+dlg.addEventListener('close',()=>document.body.append($('#toast')));
+const A={set:setSheet,rem:remSheet,shut,on:turnOn,retry:async()=>{toast('Trying…');await sync();draw();toast(C.err||'Saved')},
+  test:async()=>{say('Sending…');try{await sync();if(C.err)throw Error(C.err);await call({api:'test'});say('Sent. It should arrive in a few seconds.')}catch(e){say(e.message)}},
+  off:async()=>{say('Turning off…');try{await call({api:'off'})}catch(e){say(e.message);return}try{const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}C.on=false;C.end='';C.err='';await saveC();draw();setSheet()},
+  bak:()=>{const f=new File([JSON.stringify({format:'kaj-bazar',...S})],'kaj-bazar-backup.json',{type:'application/json'});if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()},
+  res:()=>$('#file').click()};
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='kaj-bazar'||!Array.isArray(d.work)||!Array.isArray(d.buy))throw 0;S={work:d.work,buy:d.buy,done:d.done||[],hist:d.hist||{},rem:d.rem||S.rem};shut();changed();toast('Backup restored')}catch(x){say('That is not a Kaj Bazar backup.')}};
+document.addEventListener('submit',e=>{if(e.target.id==='fw')addWork(e);if(e.target.id==='fb'){e.preventDefault();addBuy($('#ib').value)}});
+document.addEventListener('input',e=>{if(e.target.id==='iw')draft.work=e.target.value;if(e.target.id==='ib'){draft.buy=e.target.value;sug()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;hi='';draw();scrollTo(0,0)}else if(d.a)A[d.a]();else if(d.when!=null){when=d.when;$('#ch').innerHTML=chips();$('#pk').hidden=when!=='pick'}
+  else if(d.done){const[k,i]=d.done.split('|');b.classList.add('y');b.firstElementChild.innerHTML=CK;setTimeout(()=>finish(k,i),160)}else if(d.edit){const[k,i]=d.edit.split('|');edit(k,i)}
+  else if(d.sug){addBuy(S.hist[d.sug].t)}else if(d.forget){delete S.hist[d.forget];save();sug()}else if(d.seg){seg=d.seg;draw()}else if(d.back)back(d.back)
+  else if(d.dn){const j=S.done.find(x=>x.id===d.dn);if(!j)return;sheet(`<h2>${esc(j.text)}</h2><p class="mut">Done ${at(j.d)}</p><button class="b p w" id="db">Put back on the list</button><button class="b w" id="dx">Delete for good</button><button class="b w" data-a="shut">Close</button>`);$('#db').onclick=()=>{shut();back(j.id)};$('#dx').onclick=()=>{shut();S.done=S.done.filter(x=>x!==j);save();draw()}}});
+async function gotoN(){const g=await KB.get('goto',null);if(!g)return;await KB.set('goto',null);if(Date.now()-g.at>12e4)return;shut();tab=g.tab||'work';hi=g.id||'';draw();const e=hi&&document.querySelector(`[data-id="${hi}"]`);if(e)e.scrollIntoView({block:'center'})}
+if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='goto')gotoN();else if(tab==='work'&&$('#ls'))listW()})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(C.on&&C.dirty&&C.end)call(plan(C.end),true).catch(()=>{})}else{gotoN();if(tab==='work'&&$('#ls'))listW();badge();if(C.on)sync()}});
+addEventListener('online',()=>C.on&&C.dirty&&sync());setInterval(()=>{if(!document.hidden&&tab==='work'&&$('#ls'))listW()},30000);
+(async()=>{try{S={...S,...await KB.get('state',{})};C={...C,...await KB.get('conn',{})};await saveC();navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){toast('This browser is blocking storage, so nothing can be saved.')}draw();await gotoN();if(C.on)sync()})();
+</script></body></html>

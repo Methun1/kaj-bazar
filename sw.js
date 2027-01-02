@@ -1,5 +1,5 @@
 importScripts('store.js');
-const CACHE = 'kajbazar-v2';
+const CACHE = 'kajbazar-v3';
 const FILES = ['./', 'index.html', 'store.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kajbazar-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
@@ -16,7 +16,7 @@ async function show() {
   const now = new Date(), t = +now + 15000, out = [];
   for (const j of s.work) if (j.at && j.at <= t && seen.jobs[j.id] !== j.at) { seen.jobs[j.id] = j.at; out.push({ title: j.text, body: 'Work to do', tag: 'w' + j.id + '-' + j.at, data: { tab: 'work', id: j.id } }); }
   const r = s.rem || {}, soon = new Date(t), mark = j => KB.day(soon) + '@' + j.daily;
-  for (const j of s.work) if (j.daily && KB.hm(soon) >= j.daily && seen.jobs[j.id] !== mark(j)) {
+  for (const j of s.work) if (j.daily && (j.days || '012346').includes(soon.getDay()) && KB.hm(soon) >= j.daily && seen.jobs[j.id] !== mark(j)) {
     seen.jobs[j.id] = mark(j); const n = Math.round((new Date(t).setHours(0, 0, 0, 0) - new Date(j.c).setHours(0, 0, 0, 0)) / 864e5);
     out.push({ title: j.text, body: n > 0 ? `Work to do, waiting ${n} ${n === 1 ? 'day' : 'days'}` : 'Work to do', tag: 'w' + j.id + '-d', data: { tab: 'work', id: j.id } });
   }
